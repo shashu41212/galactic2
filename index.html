@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galactic Wonders - Explore the Solar System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Mono&display=swap');
+
+        body {
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0f2c 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+        }
+
+        h1, h2, h3, .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom 3D Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transform-style: preserve-3d;
+            transition: all 0.3s ease-in-out;
+            perspective: 1000px;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg) translateZ(20px);
+            box-shadow: 0 16px 64px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Parallax Background Effect for Hero */
+        .hero-bg {
+            background-image: url('https://source.unsplash.com/1920x1080/?galaxy,nebula,stars');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Creates the parallax effect */
+            filter: brightness(0.7) blur(2px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transform: translateZ(-10px) scale(1.1); /* 3D perspective effect */
+        }
+
+        /* Planet Orbit Animation (example) */
+        .planet-icon {
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Enhanced Shadow for Depth */
+        .depth-shadow {
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.2),
+                0 10px 20px rgba(0, 0, 0, 0.2),
+                0 20px 40px rgba(0, 0, 0, 0.2),
+                0 40px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Image Fallback Styling */
+        img {
+            background-color: #f3f4f6;
+            object-fit: cover;
+        }
+        img::before {
+            content: attr(alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: #374151;
+            color: #fff;
+        }
+
+        /* 3D Transform for elements */
+        .transform-3d {
+            transform-style: preserve-3d;
+        }
+        .rotate-on-hover:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateZ(10px);
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center text-white overflow-hidden perspective-1000 transform-3d">
+        <div class="hero-bg"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black opacity-70 z-0"></div>
+
+        <div class="relative z-10 text-center p-8 bg-black bg-opacity-30 rounded-lg glass-card depth-shadow"
+             style="transform: translateZ(50px) rotateX(-5deg);">
+            <h1 class="text-5xl md:text-7xl font-orbitron font-bold mb-4 text-purple-300 drop-shadow-lg"
+                style="text-shadow: 0 0 15px rgba(192,132,252,0.8), 0 0 30px rgba(192,132,252,0.6);">
+                GALACTIC WONDERS
+            </h1>
+            <p class="text-xl md:text-3xl max-w-2xl mx-auto mb-8 text-gray-200"
+               style="transform: translateZ(20px);">
+                Your Portal to the Cosmos: Explore the Solar System and Beyond
+            </p>
+            <button class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full text-lg md:text-xl transform-gpu hover:scale-105 transition duration-300 ease-in-out
+                           depth-shadow relative"
+                    style="transform: translateZ(30px);">
+                Start Your Journey
+            </button>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-black to-indigo-900 relative">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-12 text-purple-400 depth-shadow"
+                style="transform: translateZ(20px);">
+                About Our Cosmic Mission
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card p-8 rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/800x600/?telescope,observatory" alt="Advanced Telescope" class="rounded-lg shadow-xl mb-6 depth-shadow" loading="lazy">
+                    <h3 class="text-2xl font-orbitron font-semibold mb-4 text-purple-300">Unveiling the Universe</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Galactic Wonders is dedicated to bringing the awe-inspiring beauty and complexity of the cosmos closer to you. Our platform leverages cutting-edge data and stunning visuals to provide an immersive experience for enthusiasts, students, and curious minds alike. Discover the secrets of planets, stars, and galaxies.
+                    </p>
+                </div>
+                <div class="glass-card p-8 rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/800x600/?astronaut,space,exploration" alt="Astronaut in Space" class="rounded-lg shadow-xl mb-6 depth-shadow" loading="lazy">
+                    <h3 class="text-2xl font-orbitron font-semibold mb-4 text-purple-300">Pioneering Exploration</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        From the fiery surface of the Sun to the icy depths of Neptune, we chronicle humanity's relentless quest for knowledge beyond Earth. Explore historical missions, future endeavors, and the incredible science behind every discovery. Join us as we push the boundaries of interstellar understanding.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar System Exploration Section -->
+    <section class="py-16 md:py-24 bg-black relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-12 text-green-400 depth-shadow"
+                style="transform: translateZ(20px);">
+                Explore Our Solar System
+            </h2>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-16 text-gray-300"
+               style="transform: translateZ(15px);">
+                Journey through the planets, moons, and celestial bodies that call our stellar neighborhood home.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?sun,solar" alt="The Sun" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-yellow-300">The Sun</h3>
+                    <p class="text-gray-400 text-sm">Our star, the source of life and energy.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?mercury,planet" alt="Mercury" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-gray-300">Mercury</h3>
+                    <p class="text-gray-400 text-sm">The closest planet to the Sun, scorching hot.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?venus,planet" alt="Venus" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-yellow-500">Venus</h3>
+                    <p class="text-gray-400 text-sm">A volcanic hellscape shrouded in toxic clouds.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?earth,planet" alt="Earth" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-blue-400">Earth</h3>
+                    <p class="text-gray-400 text-sm">Our vibrant home, teeming with life.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?mars,planet" alt="Mars" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-red-400">Mars</h3>
+                    <p class="text-gray-400 text-sm">The Red Planet, a target for human exploration.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?jupiter,planet" alt="Jupiter" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-orange-400">Jupiter</h3>
+                    <p class="text-gray-400 text-sm">The gas giant, largest planet in our system.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?saturn,planet" alt="Saturn" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-yellow-200">Saturn</h3>
+                    <p class="text-gray-400 text-sm">Famous for its magnificent ring system.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?uranus,planet" alt="Uranus" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-blue-300">Uranus</h3>
+                    <p class="text-gray-400 text-sm">The ice giant, tilted on its side.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?neptune,planet" alt="Neptune" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-indigo-400">Neptune</h3>
+                    <p class="text-gray-400 text-sm">The distant blue giant, swept by fierce winds.</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://source.unsplash.com/400x300/?pluto,dwarf-planet" alt="Pluto" class="w-32 h-32 rounded-full mb-4 planet-icon depth-shadow" loading="lazy">
+                    <h3 class="text-xl font-orbitron font-semibold mb-2 text-gray-500">Pluto</h3>
+                    <p class="text-gray-400 text-sm">The enigmatic dwarf planet of the Kuiper Belt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-16 md:py-24 bg-gradient-to-t from-black to-indigo-900 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-12 text-pink-400 depth-shadow"
+                style="transform: translateZ(20px);">
+                Cosmic Gallery
+            </h2>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-16 text-gray-300"
+               style="transform: translateZ(15px);">
+                A collection of breathtaking images from across the universe, captured by the latest telescopes.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-4 relative overflow-hidden group rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://loremflickr.com/800/600/nebula,stars?image=1" alt="Andromeda Galaxy" class="w-full h-64 object-cover rounded-md depth-shadow" loading="lazy">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-lg font-orbitron">Andromeda Galaxy</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 relative overflow-hidden group rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://loremflickr.com/800/600/galaxy,space?image=2" alt="Pillars of Creation" class="w-full h-64 object-cover rounded-md depth-shadow" loading="lazy">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-lg font-orbitron">Pillars of Creation</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 relative overflow-hidden group rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://loremflickr.com/800/600/planet,view?image=3" alt="Jupiter's Great Red Spot" class="w-full h-64 object-cover rounded-md depth-shadow" loading="lazy">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-lg font-orbitron">Jupiter's Great Red Spot</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 relative overflow-hidden group rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://loremflickr.com/800/600/moon,earth?image=4" alt="Earth from Moon" class="w-full h-64 object-cover rounded-md depth-shadow" loading="lazy">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-lg font-orbitron">Earth from Moon</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 relative overflow-hidden group rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://loremflickr.com/800/600/saturn,rings?image=5" alt="Saturn's Rings" class="w-full h-64 object-cover rounded-md depth-shadow" loading="lazy">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-lg font-orbitron">Saturn's Rings</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 relative overflow-hidden group rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <img src="https://loremflickr.com/800/600/milkyway,night?image=6" alt="Milky Way" class="w-full h-64 object-cover rounded-md depth-shadow" loading="lazy">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-lg font-orbitron">Milky Way</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 md:py-24 bg-black relative">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-12 text-yellow-300 depth-shadow"
+                style="transform: translateZ(20px);">
+                What Our Explorers Say
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="glass-card p-8 rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <p class="text-gray-300 italic mb-6">
+                        "Galactic Wonders truly opened my eyes to the marvels of the universe. The visuals are stunning and the information is incredibly engaging. A must for anyone curious about space!"
+                    </p>
+                    <div class="flex items-center justify-center">
+                        <img src="https://source.unsplash.com/80x80/?portrait,man,face" alt="Explorer Alice" class="w-16 h-16 rounded-full mr-4 depth-shadow" loading="lazy">
+                        <div>
+                            <p class="font-orbitron font-semibold text-purple-200">Alice Johnson</p>
+                            <p class="text-sm text-gray-400">Amateur Astronomer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <p class="text-gray-300 italic mb-6">
+                        "The most immersive solar system experience I've found online. The 3D effects and detailed planet descriptions make learning about space an absolute joy. Highly recommended!"
+                    </p>
+                    <div class="flex items-center justify-center">
+                        <img src="https://source.unsplash.com/80x80/?portrait,woman,face" alt="Explorer Bob" class="w-16 h-16 rounded-full mr-4 depth-shadow" loading="lazy">
+                        <div>
+                            <p class="font-orbitron font-semibold text-purple-200">Dr. Robert Lee</p>
+                            <p class="text-sm text-gray-400">Astrophysicist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rotate-on-hover"
+                     style="transform: translateZ(10px);">
+                    <p class="text-gray-300 italic mb-6">
+                        "As an educator, I appreciate the accuracy and accessibility of this platform. It's an invaluable resource for teaching astronomy and sparking wonder in young minds."
+                    </p>
+                    <div class="flex items-center justify-center">
+                        <img src="https://source.unsplash.com/80x80/?portrait,person,face" alt="Explorer Carol" class="w-16 h-16 rounded-full mr-4 depth-shadow" loading="lazy">
+                        <div>
+                            <p class="font-orbitron font-semibold text-purple-200">Carol White</p>
+                            <p class="text-sm text-gray-400">Science Teacher</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-black to-indigo-900 relative">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-12 text-blue-400 depth-shadow"
+                style="transform: translateZ(20px);">
+                Connect with the Cosmos
+            </h2>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-16 text-gray-300"
+               style="transform: translateZ(15px);">
+                Have questions or ideas? Reach out to our team of space enthusiasts.
+            </p>
+
+            <div class="max-w-xl mx-auto glass-card p-8 rotate-on-hover"
+                 style="transform: translateZ(10px);">
+                <form action="#" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-left text-gray-200 text-sm font-bold mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 rounded-md bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 shadow-inner" placeholder="Your Name" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-left text-gray-200 text-sm font-bold mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 rounded-md bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 shadow-inner" placeholder="your@email.com" required>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-left text-gray-200 text-sm font-bold mb-2">Message</label>
+                        <textarea id="message" name="message" rows="6" class="w-full p-3 rounded-md bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 shadow-inner" placeholder="Tell us about your cosmic thoughts..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-md text-lg transform-gpu hover:scale-105 transition duration-300 ease-in-out
+                                                  depth-shadow relative"
+                            style="transform: translateZ(10px);">
+                        Send Your Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 text-center text-gray-500 text-sm border-t border-gray-800">
+        <p>&copy; 2023 Galactic Wonders. All rights reserved. Explore beyond limits.</p>
+        <div class="flex justify-center space-x-4 mt-4">
+            <a href="#" class="hover:text-purple-400 transition-colors duration-200" style="transform: translateZ(5px);">Privacy Policy</a>
+            <a href="#" class="hover:text-purple-400 transition-colors duration-200" style="transform: translateZ(5px);">Terms of Service</a>
+            <a href="#" class="hover:text-purple-400 transition-colors duration-200" style="transform: translateZ(5px);">Contact Support</a>
+        </div>
+    </footer>
+
+</body>
+</html>
